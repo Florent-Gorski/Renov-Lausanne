@@ -2,7 +2,13 @@
 (function () {
   'use strict';
 
-  var EMAIL = 'renovlausanne@mail.ch';
+  var EMAIL = ['renovlausanne', 'mail.ch'].join(String.fromCharCode(64));
+  /* Adresse reconstituée par le script : les robots qui lisent le code HTML ne la voient pas. */
+  document.querySelectorAll('a.js-email[data-u]').forEach(function (a) {
+    var addr = a.getAttribute('data-u') + String.fromCharCode(64) + a.getAttribute('data-d');
+    a.href = 'mai' + 'lto:' + addr;
+    a.textContent = addr;
+  });
   var header = document.getElementById('header');
   var nav = document.getElementById('nav');
   var toggle = document.querySelector('.menu-toggle');
