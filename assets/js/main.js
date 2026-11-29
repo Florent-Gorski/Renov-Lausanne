@@ -33,7 +33,9 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); }
     });
-    window.addEventListener('resize', function () { if (window.innerWidth > 1080) setMenu(false); });
+    var wide = window.matchMedia('(min-width: 67.5001em)');
+    var onWide = function () { if (wide.matches) setMenu(false); };
+    if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
   }
 
   /* Lien de navigation actif selon la section visible (accueil) */
@@ -100,7 +102,7 @@
   if (!form) return;
   var statusEl = document.getElementById('form-status');
   var btn = form.querySelector('button[type="submit"]');
-  var boxes = Array.prototype.slice.call(form.querySelectorAll('input[name="travaux"]'));
+  var boxes = Array.prototype.slice.call(form.querySelectorAll('input[name="travaux[]"]'));
 
   /* Présélection depuis un bouton « Demander un devis » d'un service : /devis?service=Plomberie */
   try {
@@ -157,7 +159,7 @@
       _replyto: $('f-email').value.trim()
     };
     data['Type de travaux'] = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }).join(', ');
-    new FormData(form).forEach(function (v, k) { if (k !== 'travaux' && k !== '_honey') data[k] = v; });
+    new FormData(form).forEach(function (v, k) { if (k !== 'travaux[]' && k !== '_honey') data[k] = v; });
 
     btn.disabled = true;
     var label = btn.textContent;

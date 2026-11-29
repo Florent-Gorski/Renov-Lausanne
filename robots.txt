@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://renov-lausanne.vercel.app/sitemap.xml

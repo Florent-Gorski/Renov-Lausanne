@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr-CH">
 <head>
 <meta charset="utf-8">
@@ -7,7 +7,19 @@
 <meta name="description" content="Demandez votre devis gratuit pour vos travaux de rénovation, plomberie, électricité, peinture ou jardinage à Lausanne et environs.">
 <meta name="theme-color" content="#1B1D1F">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/styles.css?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://renov-lausanne.vercel.app/devis">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Demander un devis gratuit – Rénov' Lausanne">
+<meta property="og:description" content="Demandez votre devis gratuit pour vos travaux de rénovation, plomberie, électricité, peinture ou jardinage à Lausanne et environs.">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:url" content="https://renov-lausanne.vercel.app/devis">
+<meta property="og:site_name" content="Rénov' Lausanne">
+<meta property="og:image" content="https://renov-lausanne.vercel.app/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/css/styles.css?v=5">
 </head>
 <body class="page-devis">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -37,7 +49,7 @@
         <li><a href="/#contact">Contact</a></li>
       </ul>
       <div class="nav-cta">
-        <a class="nav-phone" href="tel:+41766880282"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>076 688 02 82</a>
+        <a class="nav-phone" href="tel:+41766880282"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>076&nbsp;688&nbsp;02&nbsp;82</a>
         <a class="btn btn-accent" href="/devis">Devis gratuit</a>
       </div>
     </nav>
@@ -56,7 +68,7 @@
   <div class="devis-grid">
     <div class="devis-form" id="devis-box">
       <form id="devis" method="POST" novalidate style="display:flex;flex-direction:column;gap:22px">
-        <noscript><p class="status ko">Pour envoyer ce formulaire, activez JavaScript, ou appelez le 076 688 02 82.</p></noscript>
+        <noscript><p class="status ko">Pour envoyer ce formulaire, activez JavaScript, ou appelez le 076&nbsp;688&nbsp;02&nbsp;82.</p></noscript>
         <p class="status" id="form-status" role="alert" hidden></p>
         <label class="hp" aria-hidden="true">Ne pas remplir<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
 
@@ -65,14 +77,14 @@
           <div class="field" role="group" aria-labelledby="l-travaux" aria-describedby="e-travaux">
             <span id="l-travaux">Type de travaux <span class="opt">(un ou plusieurs)</span></span>
             <div class="chips-input">
-<label class="chip-check"><input type="checkbox" name="travaux" value="Rénovation complète"><span>Rénovation complète</span></label>
-<label class="chip-check"><input type="checkbox" name="travaux" value="Plomberie"><span>Plomberie</span></label>
-<label class="chip-check"><input type="checkbox" name="travaux" value="Électricité"><span>Électricité</span></label>
-<label class="chip-check"><input type="checkbox" name="travaux" value="Menuiserie"><span>Menuiserie</span></label>
-<label class="chip-check"><input type="checkbox" name="travaux" value="Peinture"><span>Peinture</span></label>
-<label class="chip-check"><input type="checkbox" name="travaux" value="Jardinage"><span>Jardinage</span></label>
-<label class="chip-check"><input type="checkbox" name="travaux" value="Dépannage"><span>Dépannage</span></label>
-<label class="chip-check"><input type="checkbox" name="travaux" value="Conseil &amp; design"><span>Conseil &amp; design</span></label>
+<label class="chip-check"><input type="checkbox" name="travaux[]" value="Rénovation complète"><span>Rénovation complète</span></label>
+<label class="chip-check"><input type="checkbox" name="travaux[]" value="Plomberie"><span>Plomberie</span></label>
+<label class="chip-check"><input type="checkbox" name="travaux[]" value="Électricité"><span>Électricité</span></label>
+<label class="chip-check"><input type="checkbox" name="travaux[]" value="Menuiserie"><span>Menuiserie</span></label>
+<label class="chip-check"><input type="checkbox" name="travaux[]" value="Peinture"><span>Peinture</span></label>
+<label class="chip-check"><input type="checkbox" name="travaux[]" value="Jardinage"><span>Jardinage</span></label>
+<label class="chip-check"><input type="checkbox" name="travaux[]" value="Dépannage"><span>Dépannage</span></label>
+<label class="chip-check"><input type="checkbox" name="travaux[]" value="Conseil &amp; design"><span>Conseil &amp; design</span></label>
             </div>
             <span class="err" id="e-travaux"></span>
           </div>
@@ -84,10 +96,10 @@
         <div class="divider"></div>
         <fieldset class="fieldset">
           <legend><span class="n">2</span>Lieu du chantier</legend>
-          <div class="field"><label for="f-adresse">Adresse <span class="opt">(rue et numéro, facultatif)</span></label><input id="f-adresse" name="Adresse du chantier" autocomplete="street-address"></div>
+          <div class="field"><label for="f-adresse">Adresse <span class="opt">(rue et numéro, facultatif)</span></label><input type="text" id="f-adresse" name="Adresse du chantier" autocomplete="address-line1"></div>
           <div class="form-row-3">
-            <div class="field"><label for="f-npa">NPA <span class="opt">(facultatif)</span></label><input id="f-npa" name="NPA" inputmode="numeric" autocomplete="postal-code" maxlength="4"></div>
-            <div class="field" style="grid-column:span 2"><label for="f-commune">Commune</label><input id="f-commune" name="Commune" required autocomplete="address-level2" list="communes" aria-describedby="e-commune"><span class="err" id="e-commune"></span></div>
+            <div class="field"><label for="f-npa">NPA <span class="opt">(facultatif)</span></label><input type="text" id="f-npa" name="NPA" inputmode="numeric" autocomplete="postal-code" maxlength="4"></div>
+            <div class="field" style="grid-column:span 2"><label for="f-commune">Commune</label><input type="text" id="f-commune" name="Commune" required autocomplete="address-level2" list="communes" aria-describedby="e-commune"><span class="err" id="e-commune"></span></div>
           </div>
           <datalist id="communes"><option>Lausanne</option><option>Pully</option><option>Lutry</option><option>Paudex</option><option>Belmont-sur-Lausanne</option><option>Épalinges</option><option>Le Mont-sur-Lausanne</option><option>Romanel-sur-Lausanne</option><option>Cheseaux-sur-Lausanne</option><option>Prilly</option><option>Renens</option><option>Crissier</option><option>Ecublens</option><option>Chavannes-près-Renens</option><option>Bussigny</option><option>Saint-Sulpice</option></datalist>
         </fieldset>
@@ -96,8 +108,8 @@
         <fieldset class="fieldset">
           <legend><span class="n">3</span>Vos coordonnées</legend>
           <div class="form-row">
-            <div class="field"><label for="f-prenom">Prénom</label><input id="f-prenom" name="Prénom" required autocomplete="given-name" aria-describedby="e-prenom"><span class="err" id="e-prenom"></span></div>
-            <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="Nom" required autocomplete="family-name" aria-describedby="e-nom"><span class="err" id="e-nom"></span></div>
+            <div class="field"><label for="f-prenom">Prénom</label><input type="text" id="f-prenom" name="Prénom" required autocomplete="given-name" aria-describedby="e-prenom"><span class="err" id="e-prenom"></span></div>
+            <div class="field"><label for="f-nom">Nom</label><input type="text" id="f-nom" name="Nom" required autocomplete="family-name" aria-describedby="e-nom"><span class="err" id="e-nom"></span></div>
           </div>
           <div class="form-row">
             <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="E-mail" type="email" required autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
@@ -112,16 +124,16 @@
         </fieldset>
 
         <p class="legal-small">Vos données servent uniquement à répondre à votre demande. Voir la <a href="/confidentialite">politique de confidentialité</a>.</p>
-        <button class="btn btn-accent" type="submit" style="width:100%;min-height:58px;font-size:17px">Envoyer ma demande de devis</button>
+        <button class="btn btn-accent" type="submit" style="width:100%;min-height:58px;font-size:1.0625rem">Envoyer ma demande de devis</button>
       </form>
       <div class="success" id="devis-ok" hidden tabindex="-1">
         <div class="ic"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
         <h2>Merci<span id="ok-name"></span>, c'est envoyé !</h2>
-        <p>Votre demande de devis est bien arrivée. Je vous recontacte rapidement pour organiser une visite. Pour une urgence : <a href="tel:+41766880282">076 688 02 82</a>.</p>
+        <p>Votre demande de devis est bien arrivée. Je vous recontacte rapidement pour organiser une visite. Pour une urgence : <a href="tel:+41766880282">076&nbsp;688&nbsp;02&nbsp;82</a>.</p>
         <a class="btn btn-accent" href="/">Retour à l'accueil</a>
       </div>
     </div>
-    <aside class="devis-side">
+    <aside class="devis-side" aria-label="Informations sur le devis">
       <div class="side-card">
         <h2>Comment ça se passe ?</h2>
         <ol><li>Vous envoyez ce formulaire.</li><li>Je vous rappelle pour fixer une visite.</li><li>Vous recevez un devis détaillé, gratuit et sans engagement.</li></ol>
@@ -129,7 +141,7 @@
       <div class="side-card dark">
         <h2>Vous préférez appeler ?</h2>
         <p>Je réponds volontiers à vos questions par téléphone.</p>
-        <a class="btn btn-accent" href="tel:+41766880282">076 688 02 82</a>
+        <a class="btn btn-accent" href="tel:+41766880282">076&nbsp;688&nbsp;02&nbsp;82</a>
       </div>
       <div class="side-card">
         <h2>Coordonnées</h2>
@@ -153,7 +165,7 @@
       </div>
       <div>
         <h2 class="footer-title">Contact</h2>
-        <p>Avenue de Valmont 20<br>1010 Lausanne<br><a href="tel:+41766880282">076 688 02 82</a><br><a class="js-email" href="/devis" data-u="renovlausanne" data-d="mail.ch">Écrire un e-mail</a></p>
+        <p>Avenue de Valmont 20<br>1010 Lausanne<br><a href="tel:+41766880282">076&nbsp;688&nbsp;02&nbsp;82</a><br><a class="js-email" href="/devis" data-u="renovlausanne" data-d="mail.ch">Écrire un e-mail</a></p>
       </div>
     </div>
     <div class="footer-bottom">
@@ -163,6 +175,6 @@
   </div>
 </footer>
 <!--/FOOTER-->
-<script src="/assets/js/main.js?v=4" defer></script>
+<script src="/assets/js/main.js?v=5" defer></script>
 </body>
 </html>
