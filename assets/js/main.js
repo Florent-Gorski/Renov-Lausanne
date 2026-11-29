@@ -2,6 +2,7 @@
 (function () {
   'use strict';
 
+  var EMAIL = 'renovlausanne@mail.ch';
   var header = document.getElementById('header');
   var nav = document.getElementById('nav');
   var toggle = document.querySelector('.menu-toggle');
@@ -29,9 +30,9 @@
     window.addEventListener('resize', function () { if (window.innerWidth > 1080) setMenu(false); });
   }
 
-  /* Lien de navigation actif selon la section visible */
+  /* Lien de navigation actif selon la section visible (accueil) */
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
-  if ('IntersectionObserver' in window && links.length) {
+  if ('IntersectionObserver' in window && links.length && document.getElementById('accueil')) {
     var map = {};
     links.forEach(function (a) { var id = a.hash && a.hash.slice(1); if (id) map[id] = a; });
     var io = new IntersectionObserver(function (entries) {
@@ -49,42 +50,84 @@
   /* Année du pied de page */
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  /* Formulaire de devis */
+  /* ---------- Clic sur l'adresse e-mail ----------
+     Le lien ouvre la messagerie de l'ordinateur quand il y en a une.
+     Sinon (Gmail, Outlook web…), rien ne se passe : on copie donc l'adresse
+     et on propose d'autres moyens de la joindre. */
+  var toast;
+  function hideToast() { if (toast) toast.classList.remove('show'); }
+  function showEmailToast(copied) {
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+      toast.addEventListener('click', function (e) { if (e.target.closest('.close') || e.target.closest('a')) hideToast(); });
+    }
+    toast.innerHTML =
+      '<button class="close" type="button" aria-label="Fermer">×</button>' +
+      '<strong>' + (copied ? 'Adresse e-mail copiée : ' : 'Adresse e-mail : ') + EMAIL + '</strong>' +
+      'Si votre messagerie ne s’est pas ouverte, collez l’adresse dans votre boîte mail, ou :' +
+      '<div class="acts">' +
+      '<a class="primary" href="/devis">Remplir le formulaire de devis</a>' +
+      '<a href="https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent('Demande de devis') + '" target="_blank" rel="noopener">Écrire avec Gmail</a>' +
+      '<a href="https://outlook.live.com/mail/0/deeplink/compose?to=' + encodeURIComponent(EMAIL) + '&subject=' + encodeURIComponent('Demande de devis') + '" target="_blank" rel="noopener">Écrire avec Outlook</a>' +
+      '</div>';
+    toast.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(hideToast, 12000);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.js-email');
+    if (!a) return;
+    var done = function (ok) { showEmailToast(ok); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(EMAIL).then(function () { done(true); }, function () { done(false); });
+    } else { done(false); }
+    // le lien mailto: continue normalement (ouvre la messagerie si elle existe)
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideToast(); });
+
+  /* ---------- Formulaire de devis (page /devis) ---------- */
   var form = document.getElementById('devis');
   if (!form) return;
-  var select = document.getElementById('f-type');
   var statusEl = document.getElementById('form-status');
   var btn = form.querySelector('button[type="submit"]');
+  var boxes = Array.prototype.slice.call(form.querySelectorAll('input[name="travaux"]'));
 
-  /* Les boutons « Demander un devis » des services présélectionnent le type de travaux */
-  document.querySelectorAll('[data-service]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      var v = a.getAttribute('data-service');
-      for (var i = 0; i < select.options.length; i++) {
-        if (select.options[i].text === v) { select.selectedIndex = i; break; }
-      }
-      setTimeout(function () { document.getElementById('f-nom').focus({ preventScroll: true }); }, 450);
-    });
-  });
+  /* Présélection depuis un bouton « Demander un devis » d'un service : /devis?service=Plomberie */
+  try {
+    var wanted = new URLSearchParams(window.location.search).get('service');
+    if (wanted) boxes.forEach(function (b) { if (b.value === wanted) b.checked = true; });
+  } catch (err) { /* navigateur ancien : rien à présélectionner */ }
 
+  function $(id) { return document.getElementById(id); }
   var rules = [
-    { el: document.getElementById('f-nom'), err: document.getElementById('e-nom'), test: function (v) { return v.trim().length >= 2; }, msg: 'Merci d’indiquer votre nom.' },
-    { el: document.getElementById('f-email'), err: document.getElementById('e-email'), test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }, msg: 'Merci d’indiquer une adresse e-mail valide.' },
-    { el: document.getElementById('f-msg'), err: document.getElementById('e-msg'), test: function (v) { return v.trim().length >= 10; }, msg: 'Décrivez votre projet en quelques mots (10 caractères minimum).' }
+    { focus: boxes[0], err: $('e-travaux'), test: function () { return boxes.some(function (b) { return b.checked; }); }, msg: 'Choisissez au moins un type de travaux.', group: true },
+    { el: $('f-msg'), err: $('e-msg'), test: function (v) { return v.trim().length >= 10; }, msg: 'Décrivez votre projet en quelques mots (10 caractères minimum).' },
+    { el: $('f-commune'), err: $('e-commune'), test: function (v) { return v.trim().length >= 2; }, msg: 'Indiquez la commune du chantier.' },
+    { el: $('f-prenom'), err: $('e-prenom'), test: function (v) { return v.trim().length >= 1; }, msg: 'Indiquez votre prénom.' },
+    { el: $('f-nom'), err: $('e-nom'), test: function (v) { return v.trim().length >= 1; }, msg: 'Indiquez votre nom.' },
+    { el: $('f-email'), err: $('e-email'), test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }, msg: 'Indiquez une adresse e-mail valide, par ex. nom@exemple.ch.' }
   ];
   function check(r) {
-    var ok = r.test(r.el.value);
-    r.el.setAttribute('aria-invalid', String(!ok));
+    var ok = r.test(r.el ? r.el.value : '');
+    if (r.el) r.el.setAttribute('aria-invalid', String(!ok));
     r.err.textContent = ok ? '' : r.msg;
     return ok;
   }
   rules.forEach(function (r) {
+    if (r.group) {
+      boxes.forEach(function (b) { b.addEventListener('change', function () { if (r.err.textContent) check(r); }); });
+      return;
+    }
     r.el.addEventListener('blur', function () { if (r.el.value) check(r); });
     r.el.addEventListener('input', function () { if (r.el.getAttribute('aria-invalid') === 'true') check(r); });
   });
 
-  function showStatus(kind, html) {
-    statusEl.className = 'status ' + kind;
+  function showError(html) {
+    statusEl.className = 'status ko';
     statusEl.innerHTML = html;
     statusEl.hidden = false;
     statusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -93,21 +136,29 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var firstBad = null;
-    rules.forEach(function (r) { if (!check(r) && !firstBad) firstBad = r.el; });
-    if (firstBad) { firstBad.focus(); return; }
+    rules.forEach(function (r) { if (!check(r) && !firstBad) firstBad = r.el || r.focus; });
+    if (firstBad) {
+      firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { firstBad.focus({ preventScroll: true }); }, 300);
+      return;
+    }
     if (form.querySelector('[name="_honey"]').value) return; // robot
 
-    var data = {};
-    new FormData(form).forEach(function (v, k) { data[k] = v; });
-    data._replyto = data['E-mail'];
-    data._captcha = 'false';
+    var data = {
+      _subject: 'Demande de devis – ' + $('f-prenom').value.trim() + ' ' + $('f-nom').value.trim() + ' (' + $('f-commune').value.trim() + ')',
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: $('f-email').value.trim()
+    };
+    data['Type de travaux'] = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }).join(', ');
+    new FormData(form).forEach(function (v, k) { if (k !== 'travaux' && k !== '_honey') data[k] = v; });
 
     btn.disabled = true;
     var label = btn.textContent;
     btn.textContent = 'Envoi en cours…';
     statusEl.hidden = true;
 
-    fetch('https://formsubmit.co/ajax/renovlausanne@mail.ch', {
+    fetch('https://formsubmit.co/ajax/' + EMAIL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
@@ -116,12 +167,15 @@
         if (!res.ok || String(j.success) === 'false') throw new Error(j.message || 'Erreur');
       });
     }).then(function () {
-      form.reset();
-      rules.forEach(function (r) { r.el.removeAttribute('aria-invalid'); });
-      showStatus('ok', '<strong>Merci, votre demande a bien été envoyée !</strong><br>Je vous recontacte rapidement pour organiser une visite.');
+      $('ok-name').textContent = ' ' + $('f-prenom').value.trim();
+      form.hidden = true;
+      form.style.display = 'none';
+      var ok = $('devis-ok');
+      ok.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      ok.focus({ preventScroll: true });
     }).catch(function () {
-      showStatus('ko', '<strong>L’envoi n’a pas fonctionné.</strong><br>Appelez le <a href="tel:+41766880282">076 688 02 82</a> ou écrivez à <a href="mailto:renovlausanne@mail.ch">renovlausanne@mail.ch</a>.');
-    }).then(function () {
+      showError('<strong>L’envoi n’a pas fonctionné.</strong><br>Réessayez dans un instant, ou appelez le <a href="tel:+41766880282">076 688 02 82</a>.');
       btn.disabled = false;
       btn.textContent = label;
     });
