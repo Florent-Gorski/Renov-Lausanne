@@ -213,7 +213,7 @@ p{margin:0}
 /* Pied de page */
 .footer{background:var(--ink);color:#C9C4BA;padding:64px 0 32px}
 .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;padding-bottom:40px;border-bottom:1px solid #3A3D40}
-.footer h3{font-family:var(--body);font-size:16px;font-weight:600;color:var(--ground);margin-bottom:12px;letter-spacing:0}
+.footer .footer-title{font-family:var(--body);font-size:16px;font-weight:600;color:var(--ground);margin-bottom:12px;letter-spacing:0}
 .footer p,.footer li{font-size:15px;line-height:1.9}
 .footer ul{list-style:none;margin:0;padding:0}
 .footer a{color:var(--ground);text-decoration:none}
